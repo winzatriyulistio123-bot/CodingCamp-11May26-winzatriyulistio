@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+
+    <!-- Warning banner: shown when localStorage is unavailable or corrupted -->
+    <div id="warning-banner" hidden></div>
+
+    <div class="app-wrapper">
+
+      <!-- Balance display: shows the running total of all transactions -->
+      <section id="balance-display">
+        <h2>Total Balance</h2>
+        <span id="balance-amount">$0.00</span>
+      </section>
+
+      <!-- Main two-column grid: form on the left, chart on the right -->
+      <div class="main-grid">
+
+        <!-- Left column: Add Expense form -->
+        <section id="form-section">
+          <form id="expense-form">
+            <h2>Add Expense</h2>
+
+            <div class="form-group">
+              <label for="item-name">Item Name</label>
+              <input
+                type="text"
+                id="item-name"
+                placeholder="e.g. Lunch"
+                maxlength="100"
+                autocomplete="off"
+              />
+              <span class="error" id="error-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount ($)</label>
+              <input
+                type="number"
+                id="amount"
+                placeholder="0.00"
+                step="0.01"
+                min="0.01"
+              />
+              <span class="error" id="error-amount"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="" disabled selected>Select a category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Fun">Fun</option>
+              </select>
+              <span class="error" id="error-category"></span>
+            </div>
+
+            <button type="submit">Add Expense</button>
+          </form>
+        </section>
+
+        <!-- Right column: Pie chart -->
+        <section id="chart-section">
+          <h2>Spending by Category</h2>
+          <canvas id="spending-chart" hidden></canvas>
+          <p id="chart-empty-message">No expenses recorded yet.</p>
+        </section>
+
+      </div><!-- /.main-grid -->
+
+      <!-- Transaction list: scrollable list of all recorded expenses -->
+      <section id="list-section">
+        <h2>Transactions</h2>
+        <ul id="transaction-list"></ul>
+        <p id="list-empty-message">No transactions yet. Add one above!</p>
+      </section>
+
+    </div><!-- /.app-wrapper -->
+
+    <!-- Chart.js from CDN — must load before app.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js" defer></script>
+
+  </body>
+</html>

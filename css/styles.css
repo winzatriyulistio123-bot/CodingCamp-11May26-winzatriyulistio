@@ -1,0 +1,394 @@
+/* ============================================================
+   CSS Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1a1a2e;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   Warning Banner
+   ============================================================ */
+#warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #fff3cd;
+  color: #664d03;
+  border-bottom: 2px solid #ffc107;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+#warning-banner[hidden] {
+  display: none;
+}
+
+#warning-banner .banner-close {
+  background: none;
+  border: 1px solid #664d03;
+  border-radius: 4px;
+  color: #664d03;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  flex-shrink: 0;
+}
+
+#warning-banner .banner-close:hover {
+  background-color: #ffc107;
+}
+
+/* ============================================================
+   Layout Wrapper
+   ============================================================ */
+.app-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* ============================================================
+   Balance Display
+   ============================================================ */
+#balance-display {
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  box-shadow: 0 4px 16px rgba(15, 52, 96, 0.25);
+}
+
+#balance-display h2 {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#balance-amount {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   Main Grid (Form + Chart)
+   ============================================================ */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Card Base (shared by form-section, chart-section, list-section)
+   ============================================================ */
+#form-section,
+#chart-section,
+#list-section {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+#form-section h2,
+#chart-section h2,
+#list-section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f3460;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e8eaf0;
+}
+
+/* ============================================================
+   Expense Form
+   ============================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  background-color: #f9fafb;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #0f3460;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.15);
+  background-color: #ffffff;
+}
+
+.form-group input.input-error,
+.form-group select.input-error {
+  border-color: #dc2626;
+}
+
+.form-group input.input-error:focus,
+.form-group select.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* Remove number input spinners for cleaner look */
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.error {
+  display: none;
+  font-size: 0.8rem;
+  color: #dc2626;
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.error.visible {
+  display: block;
+}
+
+#expense-form button[type="submit"] {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background-color: #0f3460;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#expense-form button[type="submit"]:hover {
+  background-color: #16213e;
+}
+
+#expense-form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+#expense-form button[type="submit"]:focus-visible {
+  outline: 3px solid #0f3460;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Chart Section
+   ============================================================ */
+#chart-section {
+  display: flex;
+  flex-direction: column;
+}
+
+#spending-chart {
+  max-height: 280px;
+  width: 100% !important;
+}
+
+#chart-empty-message {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  padding: 2rem 1rem;
+  border: 2px dashed #e5e7eb;
+  border-radius: 8px;
+}
+
+#chart-empty-message[hidden],
+#list-empty-message[hidden] {
+  display: none;
+}
+
+/* ============================================================
+   Transaction List
+   ============================================================ */
+#list-section {
+  margin-bottom: 1.5rem;
+}
+
+#transaction-list {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+/* Custom scrollbar */
+#transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background: #c4c9d4;
+  border-radius: 3px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.15s;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+#transaction-list li:hover {
+  background-color: #f9fafb;
+  border-radius: 6px;
+}
+
+.tx-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f3460;
+  white-space: nowrap;
+}
+
+.tx-category {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tx-category.cat-food {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.tx-category.cat-transport {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.tx-category.cat-fun {
+  background-color: #fce7f3;
+  color: #9d174d;
+}
+
+.delete-btn {
+  background: none;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 6px;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+#list-empty-message {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  padding: 2rem 1rem;
+  border: 2px dashed #e5e7eb;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   Responsive tweaks
+   ============================================================ */
+@media (max-width: 480px) {
+  #balance-amount {
+    font-size: 1.75rem;
+  }
+
+  .tx-category {
+    display: none;
+  }
+}
